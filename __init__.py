@@ -360,7 +360,7 @@ class OBJECT_PT_Laser_Slicer_Panel(bpy.types.Panel):
             if bpy.data.filepath or context.scene.slicer_settings.laser_slicer_ofile:
                 split = layout.split()
                 col = split.column()
-                col.operator("object.laser_slicer", text="Slice the object")
+                col.operator("object.topo_slicer", text="Slice the object")
 
 class Slicer_Settings(bpy.types.PropertyGroup):
     laser_slicer_material_thick: FloatProperty(
@@ -379,11 +379,11 @@ class Slicer_Settings(bpy.types.PropertyGroup):
     laser_slicer_svg_position: EnumProperty(items = [('0', 'Top left', 'Keep top  left position'), ('1', 'Staggered', 'Staggered position'), ('2', 'Centre', 'Apply centre position')], name = "", description = "Control the position of the SVG slice", default = '0')
     laser_slicer_cut_thickness: FloatProperty(
          name="", description="Espessura esperada do corte(mm)",
-             min=0, max=5, default=1)
+             min=0, max=50, default=1)
     laser_slicer_ofile: StringProperty(name="", description="Local do arquivo", default="", subtype="FILE_PATH")
     laser_slicer_accuracy: BoolProperty(name = "", description = "Control the speed and accuracy of the slicing", default = False)
     laser_slicer_cut_colour: FloatVectorProperty(size = 3, name = "", attr = "Cor da linha", default = [0.0, 0.0, 0.0], subtype ='COLOR', min = 0, max = 1)
-    laser_slicer_cut_line: FloatProperty(name="", description="Espessura da linha SVG (pixels)", min=0, max=5, default=1)
+    laser_slicer_cut_line: FloatProperty(name="", description="Espessura da linha SVG (pixels)", min=0, max=25, default=1)
 
 classes = (OBJECT_PT_Laser_Slicer_Panel, OBJECT_OT_Laser_Slicer, Slicer_Settings)
 
