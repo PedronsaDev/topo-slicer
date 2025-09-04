@@ -317,19 +317,19 @@ def slicer(settings):
     bpy.context.view_layer.objects.active = aob
 
 class OBJECT_OT_Laser_Slicer(bpy.types.Operator):
-    bl_label = "Laser Slicer"
-    bl_idname = "object.laser_slicer"
+    bl_label = "Topo Slicer"
+    bl_idname = "object.topo_slicer"
 
     def execute(self, context):
         slicer(context.scene.slicer_settings)
         return {'FINISHED'}
 
 class OBJECT_PT_Laser_Slicer_Panel(bpy.types.Panel):
-    bl_label = "Laser Slicer Panel"
+    bl_label = "Topo Slicer Panel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_context = "objectmode"
-    bl_category = "Laser"
+    bl_category = "Slicer"
 
     def draw(self, context):
         scene = context.scene
